@@ -1,0 +1,490 @@
+[
+  {
+    "doc_id": "distributedcomputing_de92816b",
+    "title": "Distributed computing",
+    "full_text": "Distributed computing is a field of computer science that studies distributed systems, defined as computer systems whose inter-communicating components are located on different networked computers. The components of a distributed system communicate and coordinate their actions by passing messages to one another in order to achieve a common goal. Three significant challenges of distributed systems are: maintaining concurrency of components, overcoming the lack of a global clock, and managing the independent failure of components. When a component of one system fails, the entire system does not fail. Examples of distributed systems vary from SOA-based systems to microservices to massively multiplayer online games to peer-to-peer applications. Distributed systems cost significantly more than monolithic architectures, primarily due to increased needs for additional hardware, servers, gateways, firewalls, new subnets, proxies, and so on.\n\nAlso, distributed systems are prone to fallacies of distributed computing. On the other hand, a well designed distributed system is more scalable, more durable, more changeable and more fine-tuned than a monolithic application deployed on a single machine. According to Marc Brooker: \"a system is scalable in the range where marginal cost of additional workload is nearly constant.\" Serverless technologies fit this definition but the total cost of ownership, and not just the infra cost must be considered. A computer program that runs within a distributed system is called a distributed program, and distributed programming is the process of writing such programs. There are many different types of implementations for the message passing mechanism, including pure HTTP, RPC-like connectors and message queues. Distributed computing also refers to the use of distributed systems to solve computational problems.\n\n== Introduction == The word distributed in terms such as \"distributed system\", \"distributed programming\", and \"distributed algorithm\" originally referred to computer networks where individual computers were physically distributed within some geographical area. The terms are nowadays used in a much wider sense, even referring to autonomous processes that run on the same physical computer and interact with each other by message passing. While there is no single definition of a distributed system, the following defining properties are commonly used as: There are several autonomous computational entities (computers or nodes), each of which has its own local memory. The entities communicate with each other by message passing. A distributed system may have a common goal, such as solving a large computational problem; the user then perceives the collection of autonomous processors as a unit.\n\nAlternatively, each computer may have its own user with individual needs, and the purpose of the distributed system is to coordinate the use of shared resources or provide communication services to the users. Other typical properties of distributed systems include the following: The system has to tolerate failures in individual computers. The structure of the system (network topology, network latency, number of computers) is not known in advance, the system may consist of different kinds of computers and network links, and the system may change during the execution of a distributed program. Each computer has only a limited, incomplete view of the system. Each computer may know only one part of the input.\n\n== Events vs. Messages == In distributed systems, events represent a fact or state change (e.g., OrderPlaced) and are typically broadcast asynchronously to multiple consumers, promoting loose coupling and scalability. While events generally don’t expect an immediate response, acknowledgment mechanisms are often implemented at the infrastructure level (e.g., Kafka commit offsets, SNS delivery statuses) rather than being an inherent part of the event pattern itself. In contrast, messages serve a broader role, encompassing commands (e.g., ProcessPayment), events (e.g., PaymentProcessed), and documents (e.g., DataPayload). Both events and messages can support various delivery guarantees, including at-least-once, at-most-once, and exactly-once, depending on the technology stack and implementation. However, exactly-once delivery is often achieved through idempotency mechanisms rather than true, infrastructure-level exactly-once semantics.\n\nDelivery patterns for both events and messages include publish/subscribe (one-to-many) and point-to-point (one-to-one). While request/reply is technically possible, it is more commonly associated with messaging patterns rather than pure event-driven systems. Events excel at state propagation and decoupled notifications, while messages are better suited for command execution, workflow orchestration, and explicit coordination. Modern architectures commonly combine both approaches, leveraging events for distributed state change notifications and messages for targeted command execution and structured workflows based on specific timing, ordering, and delivery requirements.\n\n== Parallel and distributed computing == Distributed systems are groups of networked computers which share a common goal for their work. The terms \"concurrent computing\", \"parallel computing\", and \"distributed computing\" have much overlap, and no clear distinction exists between them. The same system may be characterized both as \"parallel\" and \"distributed\"; the processors in a typical distributed system run concurrently in parallel. Parallel computing may be seen as a particularly tightly coupled form of distributed computing, and distributed computing may be seen as a loosely coupled form of parallel computing. Nevertheless, it is possible to roughly classify concurrent systems as \"parallel\" or \"distributed\" using the following criteria: In parallel computing, all processors may have access to a shared memory to exchange information between processors. In distributed computing, each processor has its own private memory (distributed memory).\n\nInformation is exchanged by passing messages between the processors. The figure on the right illustrates the difference between distributed and parallel systems. Figure (a) is a schematic view of a typical distributed system; the system is represented as a network topology in which each node is a computer and each line connecting the nodes is a communication link. Figure (b) shows the same distributed system in more detail: each computer has its own local memory, and information can be exchanged only by passing messages from one node to another by using the available communication links. Figure (c) shows a parallel system in which each processor has a direct access to a shared memory. The situation is further complicated by the traditional uses of the terms parallel and distributed algorithm that do not quite match the above definitions of parallel and distributed systems (see below for more detailed discussion).\n\n== History == The use of concurrent processes which communicate through message-passing has its roots in operating system architectures studied in the 1960s. The first widespread distributed systems were local-area networks such as Ethernet, which was invented in the 1970s. ARPANET, one of the predecessors of the Internet, was introduced in the late 1960s, and ARPANET e-mail was invented in the early 1970s. E-mail became the most successful application of ARPANET, and it is probably the earliest example of a large-scale distributed application. In addition to ARPANET (and its successor, the global Internet), other early worldwide computer networks included Usenet and FidoNet from the 1980s, both of which were used to support distributed discussion systems. The study of distributed computing became its own branch of computer science in the late 1970s and early 1980s.\n\nThe first conference in the field, Symposium on Principles of Distributed Computing (PODC), dates back to 1982, and its counterpart International Symposium on Distributed Computing (DISC) was first held in Ottawa in 1985 as the International Workshop on Distributed Algorithms on Graphs.\n\n== Architectures == Various hardware and software architectures are used for distributed computing. At a lower level, it is necessary to interconnect multiple CPUs with some sort of network, regardless of whether that network is printed onto a circuit board or made up of loosely coupled devices and cables. At a higher level, it is necessary to interconnect processes running on those CPUs with some sort of communication system. Whether these CPUs share resources or not determines a first distinction between three types of architecture: Shared memory Shared disk Shared nothing. Distributed programming typically falls into one of several basic architectures: client–server, three-tier, n-tier, or peer-to-peer; or categories: loose coupling, or tight coupling. Client–server: architectures where smart clients contact the server for data then format and display it to the users. Input at the client is committed back to the server when it represents a permanent change.\n\nThree-tier: architectures that move the client intelligence to a middle tier so that stateless clients can be used. This simplifies application deployment. Most web applications are three-tier. n-tier: architectures that refer typically to web applications which further forward their requests to other enterprise services. This type of application is the one most responsible for the success of application servers. Peer-to-peer: architectures where there are no special machines that provide a service or manage the network resources. Instead all responsibilities are uniformly divided among all machines, known as peers. Peers can serve both as clients and as servers. Examples of this architecture include BitTorrent and the bitcoin network. Another basic aspect of distributed computing architecture is the method of communicating and coordinating work among concurrent processes.\n\nThrough various message passing protocols, processes may communicate directly with one another, typically in a main/sub relationship. Alternatively, a \"database-centric\" architecture can enable distributed computing to be done without any form of direct inter-process communication, by utilizing a shared database. Database-centric architecture in particular provides relational processing analytics in a schematic architecture allowing for live environment relay. This enables distributed computing functions both within and beyond the parameters of a networked database.\n\n== = Cell-Based Architecture === Cell-based architecture is a distributed computing approach in which computational resources are organized into self-contained units called cells. Each cell operates independently, processing requests while maintaining scalability, fault isolation, and availability. A cell typically consists of multiple services or application components and functions as an autonomous unit. Some implementations replicate entire sets of services across multiple cells, while others partition workloads between cells. In replicated models, requests may be rerouted to an operational cell if another experiences a failure. This design is intended to enhance system resilience by reducing the impact of localized failures. Some implementations employ circuit breakers within and between cells.\n\nWithin a cell, circuit breakers may be used to prevent cascading failures among services, while inter-cell circuit breakers can isolate failing cells and redirect traffic to those that remain operational. Cell-based architecture has been adopted in some large-scale distributed systems, particularly in cloud-native and high-availability environments, where fault isolation and redundancy are key design considerations. Its implementation varies depending on system requirements, infrastructure constraints, and operational objectives.\n\n== Applications == Reasons for using distributed systems and distributed computing may include: The very nature of an application may require the use of a communication network that connects several computers: for example, data produced in one physical location and required in another location. There are many cases in which the use of a single computer would be possible in principle, but the use of a distributed system is beneficial for practical reasons. For example: It can allow for much larger storage and memory, faster compute, and higher bandwidth than a single machine. It can provide more reliability than a non-distributed system, as there is no single point of failure. Moreover, a distributed system may be easier to expand and manage than a monolithic uniprocessor system. It may be more cost-efficient to obtain the desired level of performance by using a cluster of several low-end computers, in comparison with a single high-end computer.\n\n== Examples == Examples of distributed systems and applications of distributed computing include the following: telecommunications networks: telephone networks and cellular networks, computer networks such as the Internet, wireless sensor networks, routing algorithms; network applications: World Wide Web and peer-to-peer networks, massively multiplayer online games and virtual reality communities, distributed databases and distributed database management systems, network file systems, distributed cache such as burst buffers, distributed information processing systems such as banking systems and airline reservation systems; real-time process control: aircraft control systems, industrial control systems; parallel computation: scientific computing, including cluster computing, grid computing, cloud computing, and various volunteer computing projects, distributed rendering in computer graphics. peer-to-peer\n\n== Reactive distributed systems == According to Reactive Manifesto, reactive distributed systems are responsive, resilient, elastic and message-driven. Subsequently, Reactive systems are more flexible, loosely-coupled and scalable. To make your systems reactive, you are advised to implement Reactive Principles. Reactive Principles are a set of principles and patterns which help to make your cloud native application as well as edge native applications more reactive.\n\n== = Models === Many tasks that we would like to automate by using a computer are of question–answer type: we would like to ask a question and the computer should produce an answer. In theoretical computer science, such tasks are called computational problems. Formally, a computational problem consists of instances together with a solution for each instance. Instances are questions that we can ask, and solutions are desired answers to these questions. Theoretical computer science seeks to understand which computational problems can be solved by using a computer (computability theory) and how efficiently (computational complexity theory). Traditionally, it is said that a problem can be solved by using a computer if we can design an algorithm that produces a correct solution for any given instance.\n\nSuch an algorithm can be implemented as a computer program that runs on a general-purpose computer: the program reads a problem instance from input, performs some computation, and produces the solution as output. Formalisms such as random-access machines or universal Turing machines can be used as abstract models of a sequential general-purpose computer executing such an algorithm. The field of concurrent and distributed computing studies similar questions in the case of either multiple computers, or a computer that executes a network of interacting processes: which computational problems can be solved in such a network and how efficiently? However, it is not at all obvious what is meant by \"solving a problem\" in the case of a concurrent or distributed system: for example, what is the task of the algorithm designer, and what is the concurrent or distributed equivalent of a sequential general-purpose computer?\n\nThe discussion below focuses on the case of multiple computers, although many of the issues are the same for concurrent processes running on a single computer. Three viewpoints are commonly used: Parallel algorithms in shared-memory model All processors have access to a shared memory. The algorithm designer chooses the program executed by each processor. One theoretical model is the parallel random-access machines (PRAM) that are used. However, the classical PRAM model assumes synchronous access to the shared memory. Shared-memory programs can be extended to distributed systems if the underlying operating system encapsulates the communication between nodes and virtually unifies the memory across all individual systems. A model that is closer to the behavior of real-world multiprocessor machines and takes into account the use of machine instructions, such as Compare-and-swap (CAS), is that of asynchronous shared memory.\n\nThere is a wide body of work on this model, a summary of which can be found in the literature. Parallel algorithms in message-passing model The algorithm designer chooses the structure of the network, as well as the program executed by each computer. Models such as Boolean circuits and sorting networks are used. A Boolean circuit can be seen as a computer network: each gate is a computer that runs an extremely simple computer program. Similarly, a sorting network can be seen as a computer network: each comparator is a computer. Distributed algorithms in message-passing model The algorithm designer only chooses the computer program. All computers run the same program. The system must work correctly regardless of the structure of the network. A commonly used model is a graph with one finite-state machine per node. In the case of distributed algorithms, computational problems are typically related to graphs.\n\n== = An example === Consider the computational problem of finding a coloring of a given graph G. Different fields might take the following approaches: Centralized algorithms The graph G is encoded as a string, and the string is given as input to a computer. The computer program finds a coloring of the graph, encodes the coloring as a string, and outputs the result. Parallel algorithms Again, the graph G is encoded as a string. However, multiple computers can access the same string in parallel. Each computer might focus on one part of the graph and produce a coloring for that part. The main focus is on high-performance computation that exploits the processing power of multiple computers in parallel. Distributed algorithms The graph G is the structure of the computer network. There is one computer for each node of G and one communication link for each edge of G.\n\nInitially, each computer only knows about its immediate neighbors in the graph G; the computers must exchange messages with each other to discover more about the structure of G. Each computer must produce its own color as output. The main focus is on coordinating the operation of an arbitrary distributed system. While the field of parallel algorithms has a different focus than the field of distributed algorithms, there is much interaction between the two fields. For example, the Cole–Vishkin algorithm for graph coloring was originally presented as a parallel algorithm, but the same technique can also be used directly as a distributed algorithm. Moreover, a parallel algorithm can be implemented either in a parallel system (using shared memory) or in a distributed system (using message passing). The traditional boundary between parallel and distributed algorithms (choose a suitable network vs.\n\n== = Complexity measures === In parallel algorithms, yet another resource in addition to time and space is the number of computers. Indeed, often there is a trade-off between the running time and the number of computers: the problem can be solved faster if there are more computers running in parallel (see speedup). If a decision problem can be solved in polylogarithmic time by using a polynomial number of processors, then the problem is said to be in the class NC. The class NC can be defined equally well by using the PRAM formalism or Boolean circuits—PRAM machines can simulate Boolean circuits efficiently and vice versa. In the analysis of distributed algorithms, more attention is usually paid on communication operations than computational steps. Perhaps the simplest model of distributed computing is a synchronous system where all nodes operate in a lockstep fashion. This model is commonly known as the LOCAL model.\n\nDuring each communication round, all nodes in parallel (1) receive the latest messages from their neighbours, (2) perform arbitrary local computation, and (3) send new messages to their neighbors. In such systems, a central complexity measure is the number of synchronous communication rounds required to complete the task. This complexity measure is closely related to the diameter of the network. Let D be the diameter of the network. On the one hand, any computable problem can be solved trivially in a synchronous distributed system in approximately 2D communication rounds: simply gather all information in one location (D rounds), solve the problem, and inform each node about the solution (D rounds). On the other hand, if the running time of the algorithm is much smaller than D communication rounds, then the nodes in the network must produce their output without having the possibility to obtain information about distant parts of the network.\n\nIn other words, the nodes must make globally consistent decisions based on information that is available in their local D-neighbourhood. Many distributed algorithms are known with the running time much smaller than D rounds, and understanding which problems can be solved by such algorithms is one of the central research questions of the field. Typically an algorithm which solves a problem in polylogarithmic time in the network size is considered efficient in this model. Another commonly used measure is the total number of bits transmitted in the network (cf. communication complexity). The features of this concept are typically captured with the CONGEST(B) model, which is similarly defined as the LOCAL model, but where single messages can only contain B bits.\n\n== = Other problems === Traditional computational problems take the perspective that the user asks a question, a computer (or a distributed system) processes the question, then produces an answer and stops. However, there are also problems where the system is required not to stop, including the dining philosophers problem and other similar mutual exclusion problems. In these problems, the distributed system is supposed to continuously coordinate the use of shared resources so that no conflicts or deadlocks occur. There are also fundamental challenges that are unique to distributed computing, for example those related to fault-tolerance. Examples of related problems include consensus problems, Byzantine fault tolerance, and self-stabilisation. Much research is also focused on understanding the asynchronous nature of distributed systems: Synchronizers can be used to run synchronous algorithms in asynchronous systems.\n\nLogical clocks provide a causal happened-before ordering of events. Clock synchronization algorithms provide globally consistent physical time stamps. Note that in distributed systems, latency should be measured through \"99th percentile\" because \"median\" and \"average\" can be misleading.\n\n== = Election === Coordinator election (or leader election) is the process of designating a single process as the organizer of some task distributed among several computers (nodes). Before the task is begun, all network nodes are either unaware which node will serve as the \"coordinator\" (or leader) of the task, or unable to communicate with the current coordinator. After a coordinator election algorithm has been run, however, each node throughout the network recognizes a particular, unique node as the task coordinator. The network nodes communicate among themselves in order to decide which of them will get into the \"coordinator\" state. For that, they need some method in order to break the symmetry among them. For example, if each node has unique and comparable identities, then the nodes can compare their identities, and decide that the node with the highest identity is the coordinator.\n\nThe definition of this problem is often attributed to LeLann, who formalized it as a method to create a new token in a token ring network in which the token has been lost. Coordinator election algorithms are designed to be economical in terms of total bytes transmitted, and time. The algorithm suggested by Gallager, Humblet, and Spira for general undirected graphs has had a strong impact on the design of distributed algorithms in general, and won the Dijkstra Prize for an influential paper in distributed computing. Many other algorithms were suggested for different kinds of network graphs, such as undirected rings, unidirectional rings, complete graphs, grids, directed Euler graphs, and others. A general method that decouples the issue of the graph family from the design of the coordinator election algorithm was suggested by Korach, Kutten, and Moran. In order to perform coordination, distributed systems employ the concept of coordinators.\n\nThe coordinator election problem is to choose a process from among a group of processes on different processors in a distributed system to act as the central coordinator. Several central coordinator election algorithms exist.\n\n== = Properties of distributed systems === So far the focus has been on designing a distributed system that solves a given problem. A complementary research problem is studying the properties of a given distributed system. The halting problem is an analogous example from the field of centralised computation: we are given a computer program and the task is to decide whether it halts or runs forever. The halting problem is undecidable in the general case, and naturally understanding the behaviour of a computer network is at least as hard as understanding the behaviour of one computer. However, there are many interesting special cases that are decidable. In particular, it is possible to reason about the behaviour of a network of finite-state machines. One example is telling whether a given network of interacting (asynchronous and non-deterministic) finite-state machines can reach a deadlock.\n\nThis problem is PSPACE-complete, i.e., it is decidable, but not likely that there is an efficient (centralised, parallel or distributed) algorithm that solves the problem in the case of large networks.",
+    "num_chars": 26720,
+    "questions": [
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "What are the three types of architecture distinguished by whether or not CPUs share resources?",
+        "answer": "The three types of architecture distinguished by whether or not CPUs share resources are Shared memory, Shared disk, and Shared nothing.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            8158,
+            9132
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "What are the practical benefits of using a distributed system over a single computer?",
+        "answer": "Practical benefits of using a distributed system include the ability to have much larger storage and memory, faster computation, and higher bandwidth than a single machine. It also provides more reliability by not having a single point of failure, is easier to expand and manage than a monolithic system, and can be more cost-efficient by using a cluster of low-end computers to achieve a desired performance level instead of one high-end computer.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            11943,
+            12901
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "What is the key difference between parallel and distributed computing in terms of memory access?",
+        "answer": "In parallel computing, all processors may have access to a shared memory to exchange information, whereas in distributed computing, each processor has its own private memory (distributed memory).",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            5103,
+            6059
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "What are the primary trade-offs between distributed systems and monolithic architectures regarding cost and system qualities?",
+        "answer": "Distributed systems present a trade-off compared to monolithic architectures. Their main disadvantage is significantly higher cost, driven by the need for additional hardware, servers, gateways, firewalls, new subnets, and proxies. In contrast, their advantage is that a well-designed distributed system can be more scalable, durable, changeable, and fine-tuned than a monolithic application.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            946
+          ],
+          [
+            948,
+            1861
+          ],
+          [
+            1863,
+            2760
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "Why do modern distributed architectures often combine both events and messages, considering the typical properties and challenges of such systems?",
+        "answer": "Modern architectures combine events and messages to address the different needs within a distributed system. Events, which represent state changes and are broadcast asynchronously, are well-suited for propagating state and providing decoupled notifications. This helps manage the challenges where each computer has an incomplete view of the system and must tolerate failures. In contrast, messages are better for targeted command execution and workflow orchestration, which is essential for coordinating the use of shared resources. By using both, systems can leverage events for broad state change notifications and messages for specific, structured workflows.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            2762,
+            3475
+          ],
+          [
+            3477,
+            4423
+          ],
+          [
+            4425,
+            5101
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "Explain the fundamental difference between parallel and distributed computing based on their memory architecture, and relate this to the historical origins of distributed systems.",
+        "answer": "The primary difference between parallel and distributed computing lies in their memory architecture. In parallel computing, all processors typically have access to a shared memory to exchange information. In contrast, distributed computing systems are characterized by each processor having its own private, distributed memory. Consequently, information in a distributed system is exchanged by passing messages between the processors. This model aligns with the historical roots of distributed systems, which originated from the study of concurrent processes communicating via message-passing in 1960s operating system architectures. Early large-scale distributed applications, like ARPANET e-mail, functioned on this principle of message passing over a network.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            5103,
+            6059
+          ],
+          [
+            6061,
+            6987
+          ],
+          [
+            6989,
+            7867
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "What are the primary trade-offs, including both advantages and disadvantages, of using a distributed system compared to a monolithic architecture?",
+        "answer": "Distributed systems present several trade-offs. A major disadvantage is that they cost significantly more than monolithic architectures due to the need for additional hardware, servers, and other infrastructure. They are also prone to the fallacies of distributed computing. However, the advantages include greater resilience, as the failure of a single component does not cause the entire system to fail. Furthermore, a well-designed distributed system is more scalable, durable, changeable, and fine-tuned than a monolithic application.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            946
+          ],
+          [
+            948,
+            1861
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "What are the various purposes and defining properties of a distributed system?",
+        "answer": "A distributed system can have several purposes, such as solving a large computational problem where it appears as a single unit to the user, or coordinating the use of shared resources and providing communication services to individual users. Its defining properties include having several autonomous computational entities with their own local memory that communicate via message passing. Other typical properties are the ability to tolerate failures in individual computers, having a structure that is not known in advance and may change, and each computer having only a limited, incomplete view of the system and its input.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            1863,
+            2760
+          ],
+          [
+            2762,
+            3475
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "Compare and contrast the primary purpose and typical use cases for events versus messages in distributed systems.",
+        "answer": "In distributed systems, events and messages serve distinct purposes. Events represent a fact or a state change (e.g., OrderPlaced) and are broadcast asynchronously to multiple consumers, typically using a publish/subscribe pattern. Their primary use case is for state propagation and decoupled notifications, promoting loose coupling. In contrast, messages serve a broader role that can include commands, events, or documents. They are better suited for targeted tasks like command execution, workflow orchestration, and explicit coordination, often using point-to-point or request/reply patterns.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            3477,
+            4423
+          ],
+          [
+            4425,
+            5101
+          ]
+        ]
+      },
+      {
+        "doc_id": "distributedcomputing_de92816b",
+        "question": "How do parallel and distributed computing systems differ in their methods of information exchange, based on their memory structures?",
+        "answer": "In parallel computing, all processors may have access to a shared memory, allowing them to exchange information through direct access. In contrast, distributed computing systems feature processors that each have their own private, distributed memory, so information must be exchanged by passing messages between them.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            5103,
+            6059
+          ],
+          [
+            6061,
+            6987
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "doc_id": "algorithm_f6951eca",
+    "title": "Algorithm",
+    "full_text": "In mathematics and computer science, an algorithm ( ) is a finite sequence of mathematically rigorous instructions, typically used to solve a class of specific problems or to perform a computation. Algorithms are used as specifications for performing calculations and data processing. More advanced algorithms can use conditionals to divert the code execution through various routes (referred to as automated decision-making) and deduce valid inferences (referred to as automated reasoning). In contrast, a heuristic is an approach to solving problems without well-defined correct or optimal results. For example, although social media recommender systems are commonly called \"algorithms\", they actually rely on heuristics as there is no truly \"correct\" recommendation. As an effective method, an algorithm can be expressed within a finite amount of space and time and in a well-defined formal language for calculating a function.\n\nStarting from an initial state and initial input (perhaps empty), the instructions describe a computation that, when executed, proceeds through a finite number of well-defined successive states, eventually producing \"output\" and terminating at a final ending state. The transition from one state to the next is not necessarily deterministic; some algorithms, known as randomized algorithms, incorporate random input.\n\n== Etymology == Around 825 AD, Persian scientist and polymath Muḥammad ibn Mūsā al-Khwārizmī wrote kitāb al-ḥisāb al-hindī (\"Book of Indian computation\") and kitab al-jam' wa'l-tafriq al-ḥisāb al-hindī (\"Addition and subtraction in Indian arithmetic\"). In the early 12th century, Latin translations of these texts involving the Hindu–Arabic numeral system and arithmetic appeared, for example Liber Alghoarismi de practica arismetrice, attributed to John of Seville, and Liber Algorismi de numero Indorum, attributed to Adelard of Bath. Here, alghoarismi or algorismi is the Latinization of Al-Khwarizmi's name; the text starts with the phrase Dixit Algorismi, or \"Thus spoke Al-Khwarizmi\". The word algorism in English came to mean the use of place-value notation in calculations; it occurs in the Ancrene Wisse from circa 1225.\n\nBy the time Geoffrey Chaucer wrote The Canterbury Tales in the late 14th century, he used a variant of the same word in describing augrym stones, stones used for place-value calculation. In the 15th century, under the influence of the Greek word ἀριθμός (arithmos, \"number\"; cf. \"arithmetic\"), the Latin word was altered to algorithmus. By 1596, this form of the word was used in English, as algorithm, by Thomas Hood.\n\n== Definition == One informal definition is \"a set of rules that precisely defines a sequence of operations\", which would include all computer programs (including programs that do not perform numeric calculations), and any prescribed bureaucratic procedure or cook-book recipe. In general, a program is an algorithm only if it stops eventually—even though infinite loops may sometimes prove desirable. Boolos, Jeffrey & 1974, 1999 define an algorithm to be an explicit set of instructions for determining an output, that can be followed by a computing machine or a human who could only carry out specific elementary operations on symbols. Most algorithms are intended to be implemented as computer programs. However, algorithms are also implemented by other means, such as in a biological neural network (for example, the human brain performing arithmetic or an insect looking for food), in an electrical circuit, or a mechanical device.\n\n== = Ancient algorithms === Step-by-step procedures for solving mathematical problems have been recorded since antiquity. This includes in Babylonian mathematics (around 2500 BC), Egyptian mathematics (around 1550 BC), Indian mathematics (around 800 BC and later), the Ifa Oracle (around 500 BC), Greek mathematics (around 240 BC), Chinese mathematics (around 200 BC and later), and Arabic mathematics (around 800 AD). The earliest evidence of algorithms is found in ancient Mesopotamian mathematics. A Sumerian clay tablet found in Shuruppak near Baghdad and dated to c. 2500 BC describes the earliest division algorithm. During the Hammurabi dynasty c. 1800 – c. 1600 BC, Babylonian clay tablets described algorithms for computing formulas. Algorithms were also used in Babylonian astronomy. Babylonian clay tablets describe and employ algorithmic procedures to compute the time and place of significant astronomical events.\n\nAlgorithms for arithmetic are also found in ancient Egyptian mathematics, dating back to the Rhind Mathematical Papyrus c. 1550 BC. Algorithms were later used in ancient Hellenistic mathematics. Two examples are the Sieve of Eratosthenes, which was described in the Introduction to Arithmetic by Nicomachus, and the Euclidean algorithm, which was first described in Euclid's Elements (c. 300 BC).Examples of ancient Indian mathematics included the Shulba Sutras, the Kerala School, and the Brāhmasphuṭasiddhānta. The first cryptographic algorithm for deciphering encrypted code was developed by Al-Kindi, a 9th-century Arab mathematician, in A Manuscript On Deciphering Cryptographic Messages. He gave the first description of cryptanalysis by frequency analysis, the earliest codebreaking algorithm.\n\n== = Formalization === In 1928, a partial formalization of the modern concept of algorithms began with attempts to solve the Entscheidungsproblem (decision problem) posed by David Hilbert. Later formalizations were framed as attempts to define \"effective calculability\" or \"effective method\". Those formalizations included the Gödel–Herbrand–Kleene recursive functions of 1930, 1934 and 1935, Alonzo Church's lambda calculus of 1936, Emil Post's Formulation 1 of 1936, and Alan Turing's Turing machines of 1936–37 and 1939.\n\n== Representations == Algorithms can be expressed in many kinds of notation, including natural languages, pseudocode, flowcharts, drakon-charts, programming languages or control tables (processed by interpreters). Natural language expressions of algorithms tend to be verbose and ambiguous and are rarely used for complex or technical algorithms. Pseudocode, flowcharts, drakon-charts, and control tables are structured expressions of algorithms that avoid common ambiguities of natural language. Programming languages are primarily for expressing algorithms in a computer-executable form but are also used to define or document algorithms.\n\n== = Turing machines === There are many possible representations and Turing machine programs can be expressed as a sequence of machine tables (see finite-state machine, state-transition table, and control table for more), as flowcharts and drakon-charts (see state diagram for more), as a form of rudimentary machine code or assembly code called \"sets of quadruples\", and more. Algorithm representations can also be classified into three accepted levels of Turing machine description: high-level description, implementation description, and formal description. A high-level description describes the qualities of the algorithm itself, ignoring how it is implemented on the Turing machine. An implementation description describes the general manner in which the machine moves its head and stores data to carry out the algorithm, but does not give exact states. In the most detail, a formal description gives the exact state table and list of transitions of the Turing machine.\n\n== = Flowchart representation === The graphical aid called a flowchart offers a way to describe and document an algorithm (and a computer program corresponding to it). It has four primary symbols: arrows showing program flow, rectangles (SEQUENCE, GOTO), diamonds (IF-THEN-ELSE), and dots (OR-tie). Sub-structures can \"nest\" in rectangles, but only if a single exit occurs from the superstructure.\n\n== Algorithmic analysis == It is often important to know how much time, storage, or other cost an algorithm may require. Methods have been developed for the analysis of algorithms to obtain such quantitative answers (estimates); for example, an algorithm that adds up the elements of a list of n numbers would have a time requirement of ⁠ O ( n ) {\\displaystyle O(n)} ⁠, using big O notation. The algorithm only needs to remember two values: the sum of all the elements so far, and its current position in the input list. If the space required to store the input numbers is not counted, it has a space requirement of ⁠ O ( 1 ) {\\displaystyle O(1)} ⁠, otherwise ⁠ O ( n ) {\\displaystyle O(n)} ⁠ is required. Different algorithms may complete the same task with a different set of instructions in less or more time, space, or 'effort' than others.\n\nFor example, a binary search algorithm (with cost ⁠ O ( log ⁡ n ) {\\displaystyle O(\\log n)} ⁠) outperforms a sequential search (cost ⁠ O ( n ) {\\displaystyle O(n)} ⁠ ) when used for table lookups on sorted lists or arrays.\n\n== = Formal versus empirical === The analysis, and study of algorithms is a discipline of computer science. Algorithms are often studied abstractly, without referencing any specific programming language or implementation. Algorithm analysis resembles other mathematical disciplines as it focuses on the algorithm's properties, not implementation. Pseudocode is typical for analysis as it is a simple and general representation. Most algorithms are implemented on particular hardware/software platforms and their algorithmic efficiency is tested using real code. The efficiency of a particular algorithm may be insignificant for many \"one-off\" problems but it may be critical for algorithms designed for fast interactive, commercial, or long-life scientific usage. Scaling from small n to large n frequently exposes inefficient algorithms that are otherwise benign. Empirical testing is useful for uncovering unexpected interactions that affect performance.\n\n== = Execution efficiency === To illustrate the potential improvements possible even in well-established algorithms, a recent significant innovation, relating to FFT algorithms (used heavily in the field of image processing), can decrease processing time up to 1,000 times for applications like medical imaging. In general, speed improvements depend on special properties of the problem, which are very common in practical applications. Speedups of this magnitude enable computing devices that make extensive use of image processing (like digital cameras and medical equipment) to consume less power.\n\n== = Best Case and Worst Case === The best case of an algorithm refers to the scenario or input for which the algorithm or data structure takes the least time and resources to complete its tasks. The worst case of an algorithm is the case that causes the algorithm or data structure to consume the maximum period of time and computational resources.\n\n== Design == Algorithm design is a method or mathematical process for problem-solving and engineering algorithms. The design of algorithms is part of many solution theories, such as divide-and-conquer or dynamic programming within operation research. Techniques for designing and implementing algorithm designs are also called algorithm design patterns, with examples including the template method pattern and the decorator pattern. One of the most important aspects of algorithm design is resource (run-time, memory usage) efficiency; the big O notation is used to describe e.g., an algorithm's run-time growth as the size of its input increases.\n\n== = Structured programming === Per the Church–Turing thesis, any algorithm can be computed by any Turing complete model. Turing completeness only requires four instruction types—conditional GOTO, unconditional GOTO, assignment, HALT. However, Kemeny and Kurtz observe that, while \"undisciplined\" use of unconditional GOTOs and conditional IF-THEN GOTOs can result in \"spaghetti code\", a programmer can write structured programs using only these instructions; on the other hand \"it is also possible, and not too hard, to write badly structured programs in a structured language\". Tausworthe augments the three Böhm-Jacopini canonical structures: SEQUENCE, IF-THEN-ELSE, and WHILE-DO, with two more: DO-WHILE and CASE. An additional benefit of a structured program is that it lends itself to proofs of correctness using mathematical induction.\n\n== Legal status == By themselves, algorithms are not usually patentable. In the United States, a claim consisting solely of simple manipulations of abstract concepts, numbers, or signals does not constitute \"processes\" (USPTO 2006), so algorithms are not patentable (as in Gottschalk v. Benson). However practical applications of algorithms are sometimes patentable. For example, in Diamond v. Diehr, the application of a simple feedback algorithm to aid in the curing of synthetic rubber was deemed patentable. The patenting of software is controversial, and there are criticized patents involving algorithms, especially data compression algorithms, such as Unisys's LZW patent. Additionally, some cryptographic algorithms have export restrictions (see export of cryptography).\n\n== = By implementation === Recursion A recursive algorithm invokes itself repeatedly until meeting a termination condition and is a common functional programming method. Iterative algorithms use repetitions such as loops or data structures like stacks to solve problems. Problems may be suited for one implementation or the other. The Tower of Hanoi is a puzzle commonly solved using recursive implementation. Every recursive version has an equivalent (but possibly more or less complex) iterative version, and vice versa. Serial, parallel or distributed Algorithms are usually discussed with the assumption that computers execute one instruction of an algorithm at a time on serial computers. Serial algorithms are designed for these environments, unlike parallel or distributed algorithms. Parallel algorithms take advantage of computer architectures where multiple processors can work on a problem at the same time.\n\nDistributed algorithms use multiple machines connected via a computer network. Parallel and distributed algorithms divide the problem into subproblems and collect the results back together. Resource consumption in these algorithms is not only processor cycles on each processor but also the communication overhead between the processors. Some sorting algorithms can be parallelized efficiently, but their communication overhead is expensive. Iterative algorithms are generally parallelizable, but some problems have no parallel algorithms and are called inherently serial problems. Deterministic or non-deterministic Deterministic algorithms solve the problem with exact decisions at every step; whereas non-deterministic algorithms solve problems via guessing. Guesses are typically made more accurate through the use of heuristics. Exact or approximate While many algorithms reach an exact solution, approximation algorithms seek an approximation that is close to the true solution.\n\nSuch algorithms have practical value for many hard problems. For example, the Knapsack problem, where there is a set of items, and the goal is to pack the knapsack to get the maximum total value. Each item has some weight and some value. The total weight that can be carried is no more than some fixed number X. So, the solution must consider the weights of items as well as their value. Quantum algorithm Quantum algorithms run on a realistic model of quantum computation. The term is usually used for those algorithms that seem inherently quantum or use some essential feature of Quantum computing such as quantum superposition or quantum entanglement.\n\n== = By design paradigm === Another way of classifying algorithms is by their design methodology or paradigm. Some common paradigms are: Brute-force or exhaustive search Brute force is a problem-solving method of systematically trying every possible option until the optimal solution is found. This approach can be very time-consuming, testing every possible combination of variables. It is often used when other methods are unavailable or too complex. Brute force can solve a variety of problems, including finding the shortest path between two points and cracking passwords. Divide and conquer A divide-and-conquer algorithm repeatedly reduces a problem to one or more smaller instances of itself (usually recursively) until the instances are small enough to solve easily. Merge sorting is an example of divide and conquer, where an unordered list is repeatedly split into smaller lists, which are sorted in the same way and then merged.\n\nIn a simpler variant of divide and conquer called prune and search or decrease-and-conquer algorithm, which solves one smaller instance of itself, and does not require a merge step. An example of a prune and search algorithm is the binary search algorithm. Search and enumeration Many problems (such as playing chess) can be modelled as problems on graphs. A graph exploration algorithm specifies rules for moving around a graph and is useful for such problems. This category also includes search algorithms, branch and bound enumeration, and backtracking. Randomized algorithm Such algorithms make some choices randomly (or pseudo-randomly). They find approximate solutions when finding exact solutions may be impractical (see heuristic method below). For some problems, the fastest approximations must involve some randomness. Whether randomized algorithms with polynomial time complexity can be the fastest algorithm for some problems is an open question known as the P versus NP problem.\n\nThere are two large classes of such algorithms: Monte Carlo algorithms return a correct answer with high probability. E.g. RP is the subclass of these that run in polynomial time. Las Vegas algorithms always return the correct answer, but their running time is only probabilistically bound, e.g. ZPP. Reduction of complexity This technique transforms difficult problems into better-known problems solvable with (hopefully) asymptotically optimal algorithms. The goal is to find a reducing algorithm whose complexity is not dominated by the resulting reduced algorithms. For example, one selection algorithm finds the median of an unsorted list by first sorting the list (the expensive portion), and then pulling out the middle element in the sorted list (the cheap portion). This technique is also known as transform and conquer. Back tracking In this approach, multiple solutions are built incrementally and abandoned when it is determined that they cannot lead to a valid full solution.\n\n== = Optimization problems === For optimization problems there is a more specific classification of algorithms; an algorithm for such problems may fall into one or more of the general categories described above as well as into one of the following: Linear programming When searching for optimal solutions to a linear function bound by linear equality and inequality constraints, the constraints can be used directly to produce optimal solutions. There are algorithms that can solve any problem in this category, such as the popular simplex algorithm. Problems that can be solved with linear programming include the maximum flow problem for directed graphs. If a problem also requires that any of the unknowns be integers, then it is classified in integer programming. A linear programming algorithm can solve such a problem if it can be proved that all restrictions for integer values are superficial, i.e., the solutions satisfy these restrictions anyway.\n\nIn the general case, a specialized algorithm or an algorithm that finds approximate solutions is used, depending on the difficulty of the problem. Dynamic programming When a problem shows optimal substructures—meaning the optimal solution can be constructed from optimal solutions to subproblems—and overlapping subproblems, meaning the same subproblems are used to solve many different problem instances, a quicker approach called dynamic programming avoids recomputing solutions. For example, Floyd–Warshall algorithm, the shortest path between a start and goal vertex in a weighted graph can be found using the shortest path to the goal from all adjacent vertices. Dynamic programming and memoization go together. Unlike divide and conquer, dynamic programming subproblems often overlap. The difference between dynamic programming and simple recursion is the caching or memoization of recursive calls.\n\nWhen subproblems are independent and do not repeat, memoization does not help; hence dynamic programming is not applicable to all complex problems. Using memoization dynamic programming reduces the complexity of many problems from exponential to polynomial. The greedy method Greedy algorithms, similarly to a dynamic programming, work by examining substructures, in this case not of the problem but of a given solution. Such algorithms start with some solution and improve it by making small modifications. For some problems, they always find the optimal solution but for others they may stop at local optima. The most popular use of greedy algorithms is finding minimal spanning trees of graphs without negative cycles. Huffman Tree, Kruskal, Prim, Sollin are greedy algorithms that can solve this optimization problem. The heuristic method In optimization problems, heuristic algorithms find solutions close to the optimal solution when finding the optimal solution is impractical.\n\nThese algorithms get closer and closer to the optimal solution as they progress. In principle, if run for an infinite amount of time, they will find the optimal solution. They can ideally find a solution very close to the optimal solution in a relatively short time. These algorithms include local search, tabu search, simulated annealing, and genetic algorithms. Some, like simulated annealing, are non-deterministic algorithms while others, like tabu search, are deterministic. When a bound on the error of the non-optimal solution is known, the algorithm is further categorized as an approximation algorithm.\n\n== Examples == One of the simplest algorithms finds the largest number in a list of numbers of random order. Finding the solution requires looking at every number in the list. From this follows a simple algorithm, which can be described in plain English as: High-level description: If a set of numbers is empty, then there is no highest number. Assume the first number in the set is the largest. For each remaining number in the set: if this number is greater than the current largest, it becomes the new largest. When there are no unchecked numbers left in the set, consider the current largest number to be the largest in the set. (Quasi-)formal description: Written in prose but much closer to the high-level language of a computer program, the following is the more formal coding of the algorithm in pseudocode or pidgin code:",
+    "num_chars": 22847,
+    "questions": [
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "What is an example of a prune and search algorithm?",
+        "answer": "An example of a prune and search algorithm is the binary search algorithm.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            16571,
+            17562
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "What is the fundamental difference between Monte Carlo and Las Vegas algorithms regarding their output and performance?",
+        "answer": "Monte Carlo algorithms return a correct answer with high probability, meaning their correctness is not guaranteed. In contrast, Las Vegas algorithms always return the correct answer, but their running time is only probabilistically bound.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            17564,
+            18552
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "How do deterministic and non-deterministic algorithms differ in their problem-solving approach?",
+        "answer": "Deterministic algorithms solve a problem with exact decisions at every step, whereas non-deterministic algorithms solve problems by guessing, which is typically made more accurate through the use of heuristics.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            13988,
+            14972
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "What are the four examples of greedy algorithms listed for solving the minimal spanning tree optimization problem?",
+        "answer": "The four greedy algorithms listed are Huffman Tree, Kruskal, Prim, and Sollin.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            20418,
+            21402
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "What are the three accepted levels of Turing machine description, and what does each level entail?",
+        "answer": "The three accepted levels of Turing machine description are high-level, implementation, and formal. A high-level description describes the qualities of the algorithm itself, ignoring its implementation on the machine. An implementation description describes the general manner in which the machine moves its head and stores data, but does not provide exact states. A formal description is the most detailed, giving the exact state table and list of transitions of the Turing machine.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            6437,
+            7412
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "What is typically used for the analysis of algorithms because it provides a simple and general representation?",
+        "answer": "Pseudocode is typical for the analysis of algorithms as it is a simple and general representation.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            8884,
+            9840
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "Provide a summary of what an algorithm is and the etymological origin of the term.",
+        "answer": "An algorithm is a finite sequence of rigorous instructions used to solve problems or perform computations. It begins with an initial state and input, moves through a finite number of successive states, and concludes by producing an output at a final state. The term \"algorithm\" is derived from \"algorismi,\" the Latinization of the name of the 9th-century Persian scientist Muḥammad ibn Mūsā al-Khwārizmī, whose works on arithmetic were translated into Latin in the 12th century.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            930
+          ],
+          [
+            932,
+            1348
+          ],
+          [
+            1350,
+            2179
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "What is the historical relationship between the existence of algorithms as a concept and the origin of the word 'algorithm'?",
+        "answer": "The concept of an algorithm, as a step-by-step procedure for solving mathematical problems, is ancient, with the earliest evidence dating to a Sumerian clay tablet from around 2500 BC. In contrast, the word 'algorithm' is much more recent, first appearing in English in 1596 after evolving from a Latin form, 'algorithmus', in the 15th century. Therefore, the concept of algorithms existed for thousands of years before the modern term was coined.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            2181,
+            2599
+          ],
+          [
+            2601,
+            3538
+          ],
+          [
+            3540,
+            4466
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "Describe the process of an algorithm from its definition to its final output.",
+        "answer": "An algorithm is defined as a finite sequence of rigorous instructions used to solve a problem or perform a computation. Its execution process starts from an initial state and input, proceeds through a finite number of well-defined successive states, and ultimately produces an \"output\" before terminating at a final ending state.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            930
+          ],
+          [
+            932,
+            1348
+          ]
+        ]
+      },
+      {
+        "doc_id": "algorithm_f6951eca",
+        "question": "Trace the evolution of the word 'algorithm' from its Latinized origin to its modern English form, noting key linguistic influences.",
+        "answer": "The term originated from the Latinization of the 9th-century Persian scientist al-Khwārizmī's name into \"alghoarismi\" or \"algorismi\" in the 12th century. This led to the English word \"algorism\" by circa 1225. In the 15th century, the Latin word was altered to \"algorithmus\" under the influence of the Greek word for number, \"arithmos\". This form was then adopted into English as \"algorithm\" by 1596.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            1350,
+            2179
+          ],
+          [
+            2181,
+            2599
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "doc_id": "coderefactoring_4b3a67fa",
+    "title": "Code refactoring",
+    "full_text": "In computer programming and software design, code refactoring is the process of restructuring existing source code—changing the factoring—without changing its external behavior. Refactoring is intended to improve the design, structure, and/or implementation of the software (its non-functional attributes), while preserving its functionality. Potential advantages of refactoring may include improved code readability and reduced complexity; these can improve the source code's maintainability and create a simpler, cleaner, or more expressive internal architecture or object model to improve extensibility. Another potential goal for refactoring is improved performance; software engineers face an ongoing challenge to write programs that perform faster or use less memory.\n\nTypically, refactoring applies a series of standardized basic micro-refactorings, each of which is (usually) a tiny change in a computer program's source code that either preserves the behavior of the software, or at least does not modify its conformance to functional requirements. Many development environments provide automated support for performing the mechanical aspects of these basic refactorings. If done well, code refactoring may help software developers discover and fix hidden or dormant bugs or vulnerabilities in the system by simplifying the underlying logic and eliminating unnecessary levels of complexity. If done poorly, it may fail the requirement that external functionality not be changed, and may thus introduce new bugs. By continuously improving the design of code, we make it easier and easier to work with. This is in sharp contrast to what typically happens: little refactoring and a great deal of attention paid to expediently add new features.\n\n== Motivation == Refactoring is usually motivated by noticing a code smell. For example, the method at hand may be very long, or it may be a near duplicate of another nearby method. Once recognized, such problems can be addressed by refactoring the source code, or transforming it into a new form that behaves the same as before but that no longer \"smells\". For a long routine, one or more smaller subroutines can be extracted; or for duplicate routines, the duplication can be removed and replaced with one shared function. Failure to perform refactoring can result in accumulating technical debt; on the other hand, refactoring is one of the primary means of repaying technical debt.\n\n== Benefits == There are two general categories of benefits to the activity of refactoring. Maintainability. It is easier to fix bugs because the source code is easy to read and the intent of its author is easy to grasp. This might be achieved by reducing large monolithic routines into a set of individually concise, well-named, single-purpose methods. It might be achieved by moving a method to a more appropriate class, or by removing misleading comments. Extensibility. It is easier to extend the capabilities of the application if it uses recognizable design patterns, and it provides some flexibility where none before may have existed. Performance engineering can remove inefficiencies in programs, known as software bloat, arising from traditional software-development strategies that aim to minimize an application's development time rather than the time it takes to run.\n\n== Timing and responsibility == There are two possible times for refactoring. Preventive refactoring – the original developer of the code makes the code more robust when it is still free of smells to prevent the formation of smells in the future. Corrective refactoring – a subsequent developer performs refactoring to correct code smells as they occur. A method that balances preventive and corrective refactoring is \"shared responsibility for refactoring\". This approach splits the refactoring action into two stages and two roles. The original developer of the code just prepares the code for refactoring, and when the code smells form, a subsequent developer carries out the actual refactoring action.\n\n== Challenges == Refactoring requires extracting software system structure, data models, and intra-application dependencies to get back knowledge of an existing software system. The turnover of teams implies missing or inaccurate knowledge of the current state of a system and about design decisions made by departing developers. Further code refactoring activities may require additional effort to regain this knowledge. Refactoring activities generate architectural modifications that deteriorate the structural architecture of a software system. Such deterioration affects architectural properties such as maintainability and comprehensibility which can lead to a complete re-development of software systems. Code refactoring activities are secured with software intelligence when using tools and techniques providing data about algorithms and sequences of code execution.\n\nProviding a comprehensible format for the inner-state of software system structure, data models, and intra-components dependencies is a critical element to form a high-level understanding and then refined views of what needs to be modified, and how.\n\n== Testing == Automatic unit tests should be set up before refactoring to ensure routines still behave as expected. Unit tests can bring stability to even large refactors when performed with a single atomic commit. A common strategy to allow safe and atomic refactors spanning multiple projects is to store all projects in a single repository, known as monorepo. With unit testing in place, refactoring is then an iterative cycle of making a small program transformation, testing it to ensure correctness, and making another small transformation. If at any point a test fails, the last small change is undone and repeated in a different way. Through many small steps the program moves from where it was to where you want it to be. For this very iterative process to be practical, the tests must run very quickly, or the programmer would have to spend a large fraction of their time waiting for the tests to finish.\n\n== Techniques == Here are some examples of micro-refactorings; some of these may only apply to certain languages or language types. A longer list can be found in Martin Fowler's refactoring book and website. Many development environments provide automated support for these micro-refactorings. For instance, a programmer could click on the name of a variable and then select the \"Encapsulate field\" refactoring from a context menu. The IDE would then prompt for additional details, typically with sensible defaults and a preview of the code changes. After confirmation by the programmer it would carry out the required changes throughout the code.\n\n== = Static analysis === Static program analysis (called \"linting\" when performed on less strict interpreted languages) detects problems in a valid but substandard program. Program dependence graph - explicit representation of data and control dependencies System dependence graph - representation of procedure calls between PDG Cyclometric complexity analysis. Software intelligence - reverse engineers the initial state to understand existing intra-application dependencies\n\n== = Transformations === Transformations modify the syntactic representation of a program. Some modifications alter the semantics or structure of the program in a way which improves its flexibility or robustness. Such modifications require knowledge of the problem domain and intended logic, and thus are infeasible to automate. Modifications exist which make the program easier to read and modify but which to not alter the underlying logic of the program; these transformations can be automated. Techniques that allow for more abstraction Encapsulate field – force code to access the field with getter and setter methods Generalize type – create more general types to allow for more code sharing Replace type-checking code with state/strategy Replace conditional with polymorphism Techniques for breaking code apart into more logical pieces Componentization breaks code down into reusable semantic units that present clear, well-defined, simple-to-use interfaces.\n\nExtract class moves part of the code from an existing class into a new class. Extract method, to turn part of a larger method into a new method. By breaking down code in smaller pieces, it is more easily understandable. This is also applicable to functions. Techniques for improving names and location of code Move method or move field – move to a more appropriate class or source file Rename method or rename field – changing the name into a new one that better reveals its purpose Pull up – in object-oriented programming (OOP), move to a superclass Push down – in OOP, move to a subclass Automatic clone detection\n\n== Hardware refactoring == While the term refactoring originally referred exclusively to refactoring of software code, in recent years code written in hardware description languages has also been refactored. The term hardware refactoring is used as a shorthand term for refactoring of code in hardware description languages. Since hardware description languages are not considered to be programming languages by most hardware engineers, hardware refactoring is to be considered a separate field from traditional code refactoring. Automated refactoring of analog hardware descriptions (in VHDL-AMS) has been proposed by Zeng and Huss. In their approach, refactoring preserves the simulated behavior of a hardware design. The non-functional measurement that improves is that refactored code can be processed by standard synthesis tools, while the original code cannot.\n\nRefactoring of digital hardware description languages, albeit manual refactoring, has also been investigated by Synopsys fellow Mike Keating. His target is to make complex systems easier to understand, which increases the designers' productivity.\n\n== History == The first known use of the term \"refactoring\" in the published literature was in a September, 1990 article by William Opdyke and Ralph Johnson. Although refactoring code has been done informally for decades, William Griswold's 1991 Ph.D. dissertation is one of the first major academic works on refactoring functional and procedural programs, followed by William Opdyke's 1992 dissertation on the refactoring of object-oriented programs, although all the theory and machinery have long been available as program transformation systems. All of these resources provide a catalog of common methods for refactoring; a refactoring method has a description of how to apply the method and indicators for when you should (or should not) apply the method. Martin Fowler's book Refactoring: Improving the Design of Existing Code is the canonical reference. The terms \"factoring\" and \"factoring out\" have been used in this way in the Forth community since at least the early 1980s.\n\nChapter Six of Leo Brodie's book Thinking Forth (1984) is dedicated to the subject. In extreme programming, the Extract Method refactoring technique has essentially the same meaning as factoring in Forth; to break down a \"word\" (or function) into smaller, more easily maintained functions. Refactorings can also be reconstructed posthoc to produce concise descriptions of complex software changes recorded in software repositories like Git.\n\n== Automated code refactoring == Many software editors and IDEs have automated refactoring support. Here is a list of a few of these editors, or so-called refactoring browsers. DMS Software Reengineering Toolkit (Implements large-scale refactoring for C, C++, C#, COBOL, Java, PHP and other languages) Eclipse based: Eclipse (for Java, and to a lesser extent, C++, PHP, Ruby and JavaScript) PyDev (for Python) Embarcadero Delphi IntelliJ based: AppCode (for Objective-C, C and C++) IntelliJ IDEA (for Java) PyCharm (for Python) WebStorm (for JavaScript) PhpStorm (for PHP) Android Studio (for Java and C++) JDeveloper (for Java) NetBeans (for Java) Smalltalk: Most dialects include powerful refactoring tools. Many use the original refactoring browser produced in the early '90s by Ralph Johnson.\n\nVisual Studio based: Visual Studio (for .NET and C++) Visual Assist (addon for Visual Studio with refactoring support for C# and C++) Wing IDE (for Python) Xcode (for C, Objective-C, and Swift) Qt Creator (for C++, Objective-C and QML)",
+    "num_chars": 12359,
+    "questions": [
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "When and by whom was the term \"refactoring\" first known to be used in published literature?",
+        "answer": "The first known use of the term \"refactoring\" in published literature was in a September 1990 article by William Opdyke and Ralph Johnson.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            9898,
+            10882
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "What are the potential benefits and risks of performing code refactoring?",
+        "answer": "If done well, code refactoring can help developers find and fix hidden bugs or vulnerabilities by simplifying logic and eliminating unnecessary complexity. However, if done poorly, it risks introducing new bugs by failing to preserve the software's external functionality.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            775,
+            1749
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "What is the purpose of the componentization technique in programming?",
+        "answer": "Componentization is a technique used to break code down into reusable semantic units that present clear, well-defined, and simple-to-use interfaces.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            7197,
+            8162
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "What is the relationship between code smells, technical debt, and the goals of refactoring?",
+        "answer": "Code smells, such as a very long method or duplicate code, serve as the motivation to perform refactoring. Failure to address these issues through refactoring can lead to the accumulation of technical debt. Refactoring is the primary method for repaying this debt by restructuring the code to improve its non-functional attributes, such as readability, complexity, and overall design, without changing its external behavior.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            773
+          ],
+          [
+            775,
+            1749
+          ],
+          [
+            1751,
+            2436
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "Explain how refactoring can result in conflicting outcomes for a software system's maintainability, and how the challenge of team turnover relates to different refactoring timings.",
+        "answer": "Refactoring can have conflicting effects on maintainability. On one hand, it can improve maintainability by making source code easier to read and understand. On the other hand, the architectural modifications generated during refactoring can deteriorate the system's structural architecture, which negatively affects maintainability. The challenge of team turnover is particularly relevant to corrective refactoring, where a subsequent developer must work on the code. This developer may lack the knowledge of the original design decisions made by departing developers, making the refactoring process more difficult.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            2438,
+            3318
+          ],
+          [
+            3320,
+            4025
+          ],
+          [
+            4027,
+            4902
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "Describe the overall process of code refactoring, from the initial understanding required to the specific techniques used in the iterative cycle.",
+        "answer": "The refactoring process begins with a critical prerequisite: forming a high-level understanding of the software system's structure, data models, and dependencies to identify what needs modification. Once this is established, refactoring proceeds as an iterative cycle. This cycle involves making a small program transformation, which can be an automated micro-refactoring provided by a development environment, and then running automatic unit tests to ensure the change did not break existing functionality. If a test fails, the last change is undone. This process of small, tested steps is repeated until the desired program state is achieved.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            4904,
+            5153
+          ],
+          [
+            5155,
+            6069
+          ],
+          [
+            6071,
+            6718
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "What are the potential positive and negative outcomes of code refactoring?",
+        "answer": "The potential positive outcomes of code refactoring include improving the software's design, structure, implementation, readability, and extensibility, while also reducing its complexity and enhancing its maintainability and performance. If done well, it can also help developers discover and fix hidden bugs or vulnerabilities. However, a potential negative outcome is that if done poorly, refactoring can fail to preserve the software's external functionality, thereby introducing new bugs.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            773
+          ],
+          [
+            775,
+            1749
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "What makes it challenging to gain the necessary understanding for refactoring, and what specific system elements are critical for this understanding?",
+        "answer": "It is challenging to gain the necessary understanding for refactoring because team turnover can lead to missing or inaccurate knowledge of the system. To proceed, it is critical to have a comprehensible format of the software system's structure, data models, and intra-application dependencies to form a high-level understanding of what needs to be modified and how.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            4027,
+            4902
+          ],
+          [
+            4904,
+            5153
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "What are the different categories of automated code transformations mentioned, and what are some specific techniques for each?",
+        "answer": "Automated code transformations are grouped into several categories. For adding more abstraction, techniques include Encapsulate field, Generalize type, replacing type-checking code with state/strategy, and replacing conditionals with polymorphism. For breaking code into more logical pieces, techniques include Componentization, Extract class, and Extract method. For improving the names and location of code, techniques include Move method or field, Rename method or field, Pull up (moving to a superclass), and Push down (moving to a subclass).",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            7197,
+            8162
+          ],
+          [
+            8164,
+            8780
+          ]
+        ]
+      },
+      {
+        "doc_id": "coderefactoring_4b3a67fa",
+        "question": "What are the two different approaches to hardware refactoring mentioned, and what are their respective goals?",
+        "answer": "One approach is the automated refactoring of analog hardware descriptions, proposed by Zeng and Huss, which aims to make code processable by standard synthesis tools while preserving simulated behavior. A second approach, investigated by Mike Keating, is the manual refactoring of digital hardware description languages, which seeks to make complex systems easier to understand and thus increase designer productivity.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            8782,
+            9648
+          ],
+          [
+            9650,
+            9896
+          ]
+        ]
+      }
+    ]
+  }
+]
