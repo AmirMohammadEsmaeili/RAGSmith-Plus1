@@ -1,0 +1,314 @@
+[
+  {
+    "doc_id": "interpretercomputing_2daae624",
+    "title": "Interpreter (computing)",
+    "full_text": "In computer science, an interpreter is a computer program that directly executes instructions written in a programming or scripting language, without requiring them previously to have been compiled into a machine language program. An interpreter generally uses one of the following strategies for program execution: Parse the source code and perform its behavior directly; Translate source code into some efficient intermediate representation or object code and immediately execute that; Explicitly execute stored precompiled bytecode made by a compiler and matched with the interpreter's virtual machine. Early versions of Lisp programming language and minicomputer and microcomputer BASIC dialects would be examples of the first type. Perl, Raku, Python, MATLAB, and Ruby are examples of the second, while UCSD Pascal is an example of the third type.\n\nSource programs are compiled ahead of time and stored as machine independent code, which is then linked at run-time and executed by an interpreter and/or compiler (for JIT systems). Some systems, such as Smalltalk and contemporary versions of BASIC and Java, may also combine two and three types. Interpreters of various types have also been constructed for many languages traditionally associated with compilation, such as Algol, Fortran, Cobol, C and C++. While interpretation and compilation are the two main means by which programming languages are implemented, they are not mutually exclusive, as most interpreting systems also perform some translation work, just like compilers. The terms \"interpreted language\" or \"compiled language\" signify that the canonical implementation of that language is an interpreter or a compiler, respectively. A high-level language is ideally an abstraction independent of particular implementations.\n\n== History == Interpreters were used as early as 1952 to ease programming within the limitations of computers at the time (e.g. a shortage of program storage space, or no native support for floating point numbers). Interpreters were also used to translate between low-level machine languages, allowing code to be written for machines that were still under construction and tested on computers that already existed. The first interpreted high-level language was Lisp. Lisp was first implemented by Steve Russell on an IBM 704 computer. Russell had read John McCarthy's paper, \"Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I\", and realized (to McCarthy's surprise) that the Lisp eval function could be implemented in machine code. The result was a working Lisp interpreter which could be used to run Lisp programs, or more properly, \"evaluate Lisp expressions\".\n\nThe development of editing interpreters was influenced by the need for interactive computing. In the 1960s, the introduction of time-sharing systems allowed multiple users to access a computer simultaneously, and editing interpreters became essential for managing and modifying code in real-time. The first editing interpreters were likely developed for mainframe computers, where they were used to create and modify programs on the fly. One of the earliest examples of an editing interpreter is the EDT (Editor and Debugger for the TECO) system, which was developed in the late 1960s for the PDP-1 computer. EDT allowed users to edit and debug programs using a combination of commands and macros, paving the way for modern text editors and interactive development environments.\n\n== General operation == An interpreter usually consists of a set of known commands it can execute, and a list of these commands in the order a programmer wishes to execute them. Each command (also known as an Instruction) contains the data the programmer wants to mutate, and information on how to mutate the data. For example, an interpreter might read ADD Books, 5 and interpret it as a request to add five to the Books variable. Interpreters have a wide variety of instructions which are specialized to perform different tasks, but you will commonly find interpreter instructions for basic mathematical operations, branching, and memory management, making most interpreters Turing complete. Many interpreters are also closely integrated with a garbage collector and debugger.\n\n== Compilers versus interpreters == Programs written in a high-level language are either directly executed by some kind of interpreter or converted into machine code by a compiler (and assembler and linker) for the CPU to execute. While compilers (and assemblers) generally produce machine code directly executable by computer hardware, they can often (optionally) produce an intermediate form called object code. This is basically the same machine specific code but augmented with a symbol table with names and tags to make executable blocks (or modules) identifiable and relocatable. Compiled programs will typically use building blocks (functions) kept in a library of such object code modules. A linker is used to combine (pre-made) library files with the object file(s) of the application to form a single executable file.\n\nThe object files that are used to generate an executable file are thus often produced at different times, and sometimes even by different languages (capable of generating the same object format). A simple interpreter written in a low-level language (e.g. assembly) may have similar machine code blocks implementing functions of the high-level language stored, and executed when a function's entry in a look up table points to that code. However, an interpreter written in a high-level language typically uses another approach, such as generating and then walking a parse tree, or by generating and executing intermediate software-defined instructions, or both. Thus, both compilers and interpreters generally turn source code (text files) into tokens, both may (or may not) generate a parse tree, and both may generate immediate instructions (for a stack machine, quadruple code, or by other means).\n\nThe basic difference is that a compiler system, including a (built in or separate) linker, generates a stand-alone machine code program, while an interpreter system instead performs the actions described by the high-level program. A compiler can thus make almost all the conversions from source code semantics to the machine level once and for all (i.e. until the program has to be changed) while an interpreter has to do some of this conversion work every time a statement or function is executed. However, in an efficient interpreter, much of the translation work (including analysis of types, and similar) is factored out and done only the first time a program, module, function, or even statement, is run, thus quite akin to how a compiler works. However, a compiled program still runs much faster, under most circumstances, in part because compilers are designed to optimize code, and may be given ample time for this.\n\nThis is especially true for simpler high-level languages without (many) dynamic data structures, checks, or type checking. In traditional compilation, the executable output of the linkers (.exe files or .dll files or a library, see picture) is typically relocatable when run under a general operating system, much like the object code modules are but with the difference that this relocation is done dynamically at run time, i.e. when the program is loaded for execution. On the other hand, compiled and linked programs for small embedded systems are typically statically allocated, often hard coded in a NOR flash memory, as there is often no secondary storage and no operating system in this sense. Historically, most interpreter systems have had a self-contained editor built in. This is becoming more common also for compilers (then often called an IDE), although some programmers prefer to use an editor of their choice and run the compiler, linker and other tools manually.\n\nHistorically, compilers predate interpreters because hardware at that time could not support both the interpreter and interpreted code and the typical batch environment of the time limited the advantages of interpretation.\n\n== = Development cycle === During the software development cycle, programmers make frequent changes to source code. When using a compiler, each time a change is made to the source code, they must wait for the compiler to translate the altered source files and link all of the binary code files together before the program can be executed. The larger the program, the longer the wait. By contrast, a programmer using an interpreter does a lot less waiting, as the interpreter usually just needs to translate the code being worked on to an intermediate representation (or not translate it at all), thus requiring much less time before the changes can be tested. Effects are evident upon saving the source code and reloading the program. Compiled code is generally less readily debugged as editing, compiling, and linking are sequential processes that have to be conducted in the proper sequence with a proper set of commands.\n\nFor this reason, many compilers also have an executive aid, known as a Makefile and program. The Makefile lists compiler and linker command lines and program source code files, but might take a simple command line menu input (e.g. \"Make 3\") which selects the third group (set) of instructions then issues the commands to the compiler, and linker feeding the specified source code files.\n\n== = Distribution === A compiler converts source code into binary instruction for a specific processor's architecture, thus making it less portable. This conversion is made just once, on the developer's environment, and after that the same binary can be distributed to the user's machines where it can be executed without further translation. A cross compiler can generate binary code for the user machine even if it has a different processor than the machine where the code is compiled. An interpreted program can be distributed as source code. It needs to be translated in each final machine, which takes more time but makes the program distribution independent of the machine's architecture. However, the portability of interpreted source code is dependent on the target machine actually having a suitable interpreter.\n\nIf the interpreter needs to be supplied along with the source, the overall installation process is more complex than delivery of a monolithic executable, since the interpreter itself is part of what needs to be installed. The fact that interpreted code can easily be read and copied by humans can be of concern from the point of view of copyright. However, various systems of encryption and obfuscation exist. Delivery of intermediate code, such as bytecode, has a similar effect to obfuscation, but bytecode could be decoded with a decompiler or disassembler.\n\n== = Efficiency === The main disadvantage of interpreters is that an interpreted program typically runs more slowly than if it had been compiled. The difference in speeds could be tiny or great; often an order of magnitude and sometimes more. It generally takes longer to run a program under an interpreter than to run the compiled code but it can take less time to interpret it than the total time required to compile and run it. This is especially important when prototyping and testing code when an edit-interpret-debug cycle can often be much shorter than an edit-compile-run-debug cycle. Interpreting code is slower than running the compiled code because the interpreter must analyze each statement in the program each time it is executed and then perform the desired action, whereas the compiled code just performs the action within a fixed context determined by the compilation. This run-time analysis is known as \"interpretive overhead\".\n\nAccess to variables is also slower in an interpreter because the mapping of identifiers to storage locations must be done repeatedly at run-time rather than at compile time. There are various compromises between the development speed when using an interpreter and the execution speed when using a compiler. Some systems (such as some Lisps) allow interpreted and compiled code to call each other and to share variables. This means that once a routine has been tested and debugged under the interpreter it can be compiled and thus benefit from faster execution while other routines are being developed. Many interpreters do not execute the source code as it stands but convert it into some more compact internal form. Many BASIC interpreters replace keywords with single byte tokens which can be used to find the instruction in a jump table.\n\nA few interpreters, such as the PBASIC interpreter, achieve even higher levels of program compaction by using a bit-oriented rather than a byte-oriented program memory structure, where commands tokens occupy perhaps 5 bits, nominally \"16-bit\" constants are stored in a variable-length code requiring 3, 6, 10, or 18 bits, and address operands include a \"bit offset\". Many BASIC interpreters can store and read back their own tokenized internal representation. An interpreter might well use the same lexical analyzer and parser as the compiler and then interpret the resulting abstract syntax tree. Example data type definitions for the latter, and a toy interpreter for syntax trees obtained from C expressions are shown in the box.\n\n== = Regression === Interpretation cannot be used as the sole method of execution: even though an interpreter can itself be interpreted and so on, a directly executed program is needed somewhere at the bottom of the stack because the code being interpreted is not, by definition, the same as the machine code that the CPU can execute.\n\n== = Bytecode interpreters === There is a spectrum of possibilities between interpreting and compiling, depending on the amount of analysis performed before the program is executed. For example, Emacs Lisp is compiled to bytecode, which is a highly compressed and optimized representation of the Lisp source, but is not machine code (and therefore not tied to any particular hardware). This \"compiled\" code is then interpreted by a bytecode interpreter (itself written in C). The compiled code in this case is machine code for a virtual machine, which is implemented not in hardware, but in the bytecode interpreter. Such compiling interpreters are sometimes also called compreters. In a bytecode interpreter each instruction starts with a byte, and therefore bytecode interpreters have up to 256 instructions, although not all may be used. Some bytecodes may take multiple bytes, and may be arbitrarily complicated.\n\nControl tables - that do not necessarily ever need to pass through a compiling phase - dictate appropriate algorithmic control flow via customized interpreters in similar fashion to bytecode interpreters.\n\n== = Threaded code interpreters === Threaded code interpreters are similar to bytecode interpreters but instead of bytes they use pointers. Each \"instruction\" is a word that points to a function or an instruction sequence, possibly followed by a parameter. The threaded code interpreter either loops fetching instructions and calling the functions they point to, or fetches the first instruction and jumps to it, and every instruction sequence ends with a fetch and jump to the next instruction. Unlike bytecode there is no effective limit on the number of different instructions other than available memory and address space. The classic example of threaded code is the Forth code used in Open Firmware systems: the source language is compiled into \"F code\" (a bytecode), which is then interpreted by a virtual machine.\n\n== = Abstract syntax tree interpreters === In the spectrum between interpreting and compiling, another approach is to transform the source code into an optimized abstract syntax tree (AST), then execute the program following this tree structure, or use it to generate native code just-in-time. In this approach, each sentence needs to be parsed just once. As an advantage over bytecode, the AST keeps the global program structure and relations between statements (which is lost in a bytecode representation), and when compressed provides a more compact representation. Thus, using AST has been proposed as a better intermediate format for just-in-time compilers than bytecode. Also, it allows the system to perform better analysis during runtime.\n\nHowever, for interpreters, an AST causes more overhead than a bytecode interpreter, because of nodes related to syntax performing no useful work, of a less sequential representation (requiring traversal of more pointers) and of overhead visiting the tree.\n\n== = Just-in-time compilation === Further blurring the distinction between interpreters, bytecode interpreters and compilation is just-in-time (JIT) compilation, a technique in which the intermediate representation is compiled to native machine code at runtime. This confers the efficiency of running native code, at the cost of startup time and increased memory use when the bytecode or AST is first compiled. The earliest published JIT compiler is generally attributed to work on LISP by John McCarthy in 1960. Adaptive optimization is a complementary technique in which the interpreter profiles the running program and compiles its most frequently executed parts into native code. The latter technique is a few decades old, appearing in languages such as Smalltalk in the 1980s. Just-in-time compilation has gained mainstream attention amongst language implementers in recent years, with Java, the .NET Framework, most modern JavaScript implementations, and Matlab now including JIT compilers.\n\n== = Template interpreter === Making the distinction between compilers and interpreters yet again even more vague is a special interpreter design known as a template interpreter. Rather than implement the execution of code by virtue of a large switch statement containing every possible bytecode, while operating on a software stack or a tree walk, a template interpreter maintains a large array of bytecode (or any efficient intermediate representation) mapped directly to corresponding native machine instructions that can be executed on the host hardware as key value pairs (or in more efficient designs, direct addresses to the native instructions), known as a \"Template\". When the particular code segment is executed the interpreter simply loads or jumps to the opcode mapping in the template and directly runs it on the hardware.\n\nDue to its design, the template interpreter very strongly resembles a just-in-time compiler rather than a traditional interpreter, however it is technically not a JIT due to the fact that it merely translates code from the language into native calls one opcode at a time rather than creating optimized sequences of CPU executable instructions from the entire code segment. Due to the interpreter's simple design of simply passing calls directly to the hardware rather than implementing them directly, it is much faster than every other type, even bytecode interpreters, and to an extent less prone to bugs, but as a tradeoff is more difficult to maintain due to the interpreter having to support translation to multiple different architectures instead of a platform independent virtual machine/stack.\n\nTo date, the only template interpreter implementations of widely known languages to exist are the interpreter within Java's official reference implementation, the Sun HotSpot Java Virtual Machine, and the Ignition Interpreter in the Google V8 JavaScript execution engine.\n\n== = Self-interpreter === A self-interpreter is a programming language interpreter written in a programming language which can interpret itself; an example is a BASIC interpreter written in BASIC. Self-interpreters are related to self-hosting compilers. If no compiler exists for the language to be interpreted, creating a self-interpreter requires the implementation of the language in a host language (which may be another programming language or assembler). By having a first interpreter such as this, the system is bootstrapped and new versions of the interpreter can be developed in the language itself. It was in this way that Donald Knuth developed the TANGLE interpreter for the language WEB of the de-facto standard TeX typesetting system. Defining a computer language is usually done in relation to an abstract machine (so-called operational semantics) or as a mathematical function (denotational semantics).\n\nA language may also be defined by an interpreter in which the semantics of the host language is given. The definition of a language by a self-interpreter is not well-founded (it cannot define a language), but a self-interpreter tells a reader about the expressiveness and elegance of a language. It also enables the interpreter to interpret its source code, the first step towards reflective interpreting. An important design dimension in the implementation of a self-interpreter is whether a feature of the interpreted language is implemented with the same feature in the interpreter's host language. An example is whether a closure in a Lisp-like language is implemented using closures in the interpreter language or implemented \"manually\" with a data structure explicitly storing the environment.\n\nThe more features implemented by the same feature in the host language, the less control the programmer of the interpreter has; for example, a different behavior for dealing with number overflows cannot be realized if the arithmetic operations are delegated to corresponding operations in the host language. Some languages such as Lisp and Prolog have elegant self-interpreters. Much research on self-interpreters (particularly reflective interpreters) has been conducted in the Scheme programming language, a dialect of Lisp. In general, however, any Turing-complete language allows writing of its own interpreter. Lisp is such a language, because Lisp programs are lists of symbols and other lists. XSLT is such a language, because XSLT programs are written in XML. A sub-domain of metaprogramming is the writing of domain-specific languages (DSLs).\n\nClive Gifford introduced a measure quality of self-interpreter (the eigenratio), the limit of the ratio between computer time spent running a stack of N self-interpreters and time spent to run a stack of N − 1 self-interpreters as N goes to infinity. This value does not depend on the program being run. The book Structure and Interpretation of Computer Programs presents examples of meta-circular interpretation for Scheme and its dialects. Other examples of languages with a self-interpreter are Forth and Pascal.\n\n== = Microcode === Microcode is a very commonly used technique \"that imposes an interpreter between the hardware and the architectural level of a computer\". As such, the microcode is a layer of hardware-level instructions that implement higher-level machine code instructions or internal state machine sequencing in many digital processing elements. Microcode is used in general-purpose central processing units, as well as in more specialized processors such as microcontrollers, digital signal processors, channel controllers, disk controllers, network interface controllers, network processors, graphics processing units, and in other hardware. Microcode typically resides in special high-speed memory and translates machine instructions, state machine data or other input into sequences of detailed circuit-level operations. It separates the machine instructions from the underlying electronics so that instructions can be designed and altered more freely.\n\nIt also facilitates the building of complex multi-step instructions, while reducing the complexity of computer circuits. Writing microcode is often called microprogramming and the microcode in a particular processor implementation is sometimes called a microprogram. More extensive microcoding allows small and simple microarchitectures to emulate more powerful architectures with wider word length, more execution units and so on, which is a relatively simple way to achieve software compatibility between different products in a processor family.\n\n== = Computer processor === Even a non microcoding computer processor itself can be considered to be a parsing immediate execution interpreter that is written in a general purpose hardware description language such as VHDL to create a system that parses the machine code instructions and immediately executes them.\n\n== Applications == Interpreters are frequently used to execute command languages, and glue languages since each operator executed in command language is usually an invocation of a complex routine such as an editor or compiler. Self-modifying code can easily be implemented in an interpreted language. This relates to the origins of interpretation in Lisp and artificial intelligence research. Virtualization. Machine code intended for a hardware architecture can be run using a virtual machine. This is often used when the intended architecture is unavailable, or among other uses, for running multiple copies. Sandboxing: While some types of sandboxes rely on operating system protections, an interpreter or virtual machine is often used. The actual hardware architecture and the originally intended hardware architecture may or may not be the same.\n\nThis may seem pointless, except that sandboxes are not compelled to actually execute all the instructions the source code it is processing. In particular, it can refuse to execute code that violates any security constraints it is operating under. Emulators for running computer software written for obsolete and unavailable hardware on more modern equipment.",
+    "num_chars": 25659,
+    "questions": [
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "Who is generally credited with creating the earliest published JIT compiler, and in what year?",
+        "answer": "The earliest published JIT compiler is generally attributed to work on LISP by John McCarthy in 1960.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            16620,
+            17616
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "How are compiled and linked programs for small embedded systems typically allocated?",
+        "answer": "Compiled and linked programs for small embedded systems are typically statically allocated and often hard-coded in a NOR flash memory, as they often lack secondary storage and an operating system.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            6907,
+            7886
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "What is the primary benefit of using microcode to separate machine instructions from the underlying electronics?",
+        "answer": "The primary benefit of separating machine instructions from the underlying electronics with microcode is that it allows the instructions to be designed and altered more freely.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            22621,
+            23581
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "What is the primary reason that interpreting code is slower than running compiled code?",
+        "answer": "Interpreting code is slower than running compiled code because the interpreter must analyze each statement in the program every time it is executed and then perform the desired action. In contrast, compiled code just performs the action within a fixed context determined by the compilation. This run-time analysis is known as \"interpretive overhead\".",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            10810,
+            11755
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "Which languages, traditionally associated with compilation, have also had interpreters constructed for them?",
+        "answer": "Interpreters have been constructed for many languages traditionally associated with compilation, including Algol, Fortran, Cobol, C, and C++.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            854,
+            1791
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "Why does using an interpreter typically result in a shorter wait time during the development cycle compared to using a compiler?",
+        "answer": "Using an interpreter results in a shorter wait time because it generally only needs to translate the code being worked on into an intermediate representation, or not at all. In contrast, a compiler requires a longer process where it must translate the altered source files and then link all the binary code files together before the program can be executed.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            8112,
+            9035
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "What was the first interpreted high-level language, and what execution strategy did its early versions employ according to the text?",
+        "answer": "The first interpreted high-level language was Lisp, which was implemented by Steve Russell on an IBM 704 computer. Early versions of Lisp used an execution strategy where the interpreter would parse the source code and perform its behavior directly, without prior compilation into machine language.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            852
+          ],
+          [
+            854,
+            1791
+          ],
+          [
+            1793,
+            2690
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "How does the operational model of an interpreter contrast with that of a compiler, and how did the historical context of the 1960s influence the development of interpreters?",
+        "answer": "An interpreter executes a high-level language program by processing a list of commands in the order a programmer specifies. This contrasts with a compiler, which converts the program into machine code (often via an intermediate object code form) that is then combined with libraries by a linker to create a single executable file. The interpreter's direct, command-by-command execution model was influenced by the rise of interactive computing and time-sharing systems in the 1960s, which created a need for tools that could manage and modify code in real-time, as exemplified by early editing interpreters like EDT.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            2692,
+            3470
+          ],
+          [
+            3472,
+            4250
+          ],
+          [
+            4252,
+            5079
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "How have the implementation strategies for the BASIC programming language evolved from early versions to contemporary ones?",
+        "answer": "Early versions of BASIC dialects used an interpreter strategy where the source code was parsed and its behavior was performed directly. Contemporary versions of BASIC, however, may combine this with other strategies, such as translating the code into an intermediate representation or executing precompiled bytecode.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            852
+          ],
+          [
+            854,
+            1791
+          ]
+        ]
+      },
+      {
+        "doc_id": "interpretercomputing_2daae624",
+        "question": "How did the primary motivation for developing computer interpreters evolve from the 1950s to the 1960s?",
+        "answer": "In the 1950s, interpreters were primarily developed to overcome hardware limitations, such as a lack of program storage space or native support for floating-point numbers, leading to the creation of the first high-level interpreted language, Lisp. By the 1960s, the motivation shifted towards supporting interactive computing, driven by the introduction of time-sharing systems, which led to the development of editing interpreters like the EDT system for real-time code modification.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            1793,
+            2690
+          ],
+          [
+            2692,
+            3470
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "doc_id": "datastructure_06e53c54",
+    "title": "Data structure",
+    "full_text": "In computer science, a data structure is a data organization and storage format that is usually chosen for efficient access to data. More precisely, a data structure is a collection of data values, the relationships among them, and the functions or operations that can be applied to the data, i.e., it is an algebraic structure about data.\n\n== Usage == Data structures serve as the basis for abstract data types (ADT). The ADT defines the logical form of the data type. The data structure implements the physical form of the data type. Different types of data structures are suited to different kinds of applications, and some are highly specialized to specific tasks. For example, relational databases commonly use B-tree indexes for data retrieval, while compiler implementations usually use hash tables to look up identifiers. Data structures provide a means to manage large amounts of data efficiently for uses such as large databases and internet indexing services. Usually, efficient data structures are key to designing efficient algorithms. Some formal design methods and programming languages emphasize data structures, rather than algorithms, as the key organizing factor in software design. Data structures can be used to organize the storage and retrieval of information stored in both main memory and secondary memory.\n\n== Implementation == Data structures can be implemented using a variety of programming languages and techniques, but they all share the common goal of efficiently organizing and storing data. Data structures are generally based on the ability of a computer to fetch and store data at any place in its memory, specified by a pointer—a bit string, representing a memory address, that can be itself stored in memory and manipulated by the program. Thus, the array and record data structures are based on computing the addresses of data items with arithmetic operations, while the linked data structures are based on storing addresses of data items within the structure itself. This approach to data structuring has profound implications for the efficiency and scalability of algorithms. For instance, the contiguous memory allocation in arrays facilitates rapid access and modification operations, leading to optimized performance in sequential data processing scenarios.\n\nThe implementation of a data structure usually requires writing a set of procedures that create and manipulate instances of that structure. The efficiency of a data structure cannot be analyzed separately from those operations. This observation motivates the theoretical concept of an abstract data type, a data structure that is defined indirectly by the operations that may be performed on it, and the mathematical properties of those operations (including their space and time cost). A landmark 1989 study showed how ordinary pointer-based structures can be transformed into persistent data structures – versions that preserve and share earlier states after updates without asymptotically increasing time or space costs.\n\n== Examples == There are numerous types of data structures, generally built upon simpler primitive data types. Well known examples are: An array is a number of elements in a specific order, typically all of the same type (depending on the language, individual elements may either all be forced to be the same type, or may be of almost any type). Elements are accessed using an integer index to specify which element is required. Typical implementations allocate contiguous memory words for the elements of arrays (but this is not always a necessity). Arrays may be fixed-length or resizable. A linked list (also just called list) is a linear collection of data elements of any type, called nodes, where each node has itself a value, and points to the next node in the linked list. The principal advantage of a linked list over an array is that values can always be efficiently inserted and removed without relocating the rest of the list.\n\nCertain other operations, such as random access to a certain element, are however slower on lists than on arrays. A record (also called tuple or struct) is an aggregate data structure. A record is a value that contains other values, typically in fixed number and sequence and typically indexed by names. The elements of records are usually called fields or members. In the context of object-oriented programming, records are known as plain old data structures to distinguish them from objects. Hash tables, also known as hash maps, are data structures that provide fast retrieval of values based on keys. They use a hashing function to map keys to indexes in an array, allowing for constant-time access in the average case. Hash tables are commonly used in dictionaries, caches, and database indexing. However, hash collisions can occur, which can impact their performance. Techniques like chaining and open addressing are employed to handle collisions.\n\nGraphs are collections of nodes connected by edges, representing relationships between entities. Graphs can be used to model social networks, computer networks, and transportation networks, among other things. They consist of vertices (nodes) and edges (connections between nodes). Graphs can be directed or undirected, and they can have cycles or be acyclic. Graph traversal algorithms include breadth-first search and depth-first search. Stacks and queues are abstract data types that can be implemented using arrays or linked lists. A stack has two primary operations: push (adds an element to the top of the stack) and pop (removes the topmost element from the stack), that follow the Last In, First Out (LIFO) principle. Queues have two main operations: enqueue (adds an element to the rear of the queue) and dequeue (removes an element from the front of the queue) that follow the First In, First Out (FIFO) principle. Trees represent a hierarchical organization of elements.\n\nA tree consists of nodes connected by edges, with one node being the root and all other nodes forming subtrees. Trees are widely used in various algorithms and data storage scenarios. Binary trees (particularly heaps), AVL trees, and B-trees are some popular types of trees. They enable efficient and optimal searching, sorting, and hierarchical representation of data. A trie, or prefix tree, is a special type of tree used to efficiently retrieve strings. In a trie, each node represents a character of a string, and the edges between nodes represent the characters that connect them. This structure is especially useful for tasks like autocomplete, spell-checking, and creating dictionaries. Tries allow for quick searches and operations based on string prefixes.\n\n== Language support == Most assembly languages and some low-level languages, such as BCPL (Basic Combined Programming Language), lack built-in support for data structures. On the other hand, many high-level programming languages and some higher-level assembly languages, such as MASM, have special syntax or other built-in support for certain data structures, such as records and arrays. For example, the C (a direct descendant of BCPL) and Pascal languages support structs and records, respectively, in addition to vectors (one-dimensional arrays) and multi-dimensional arrays. Most programming languages feature some sort of library mechanism that allows data structure implementations to be reused by different programs. Modern languages usually come with standard libraries that implement the most common data structures. Examples are the C++ Standard Template Library, the Java Collections Framework, and the Microsoft .NET Framework.\n\nModern languages also generally support modular programming, the separation between the interface of a library module and its implementation. Some provide opaque data types that allow clients to hide implementation details. Object-oriented programming languages, such as C++, Java, and Smalltalk, typically use classes for this purpose. Many known data structures have concurrent versions which allow multiple computing threads to access a single concrete instance of a data structure simultaneously.",
+    "num_chars": 8115,
+    "questions": [
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "What data structure is commonly used by relational databases for data retrieval?",
+        "answer": "Relational databases commonly use B-tree indexes for data retrieval.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            341,
+            1331
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "What principle do the operations of a stack follow?",
+        "answer": "The operations of a stack follow the Last In, First Out (LIFO) principle.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            4923,
+            5904
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "What is the fundamental difference in how linked data structures and array/record structures handle memory addresses?",
+        "answer": "Array and record data structures compute the addresses of data items using arithmetic operations, while linked data structures store the addresses of data items within the structure itself.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            1333,
+            2301
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "What are some examples of modern language standard libraries that implement common data structures?",
+        "answer": "Examples of standard libraries that implement common data structures include the C++ Standard Template Library, the Java Collections Framework, and the Microsoft .NET Framework.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            6674,
+            7613
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "According to the text, what is the primary purpose for which a data structure is chosen in computer science?",
+        "answer": "A data structure is usually chosen for efficient access to data.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            339
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "What is the motivation behind the theoretical concept of an abstract data type?",
+        "answer": "The concept of an abstract data type is motivated by the observation that a data structure's efficiency cannot be analyzed separately from the operations performed on it. Therefore, an abstract data type defines a structure indirectly by its operations and their mathematical properties, including space and time costs.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            2303,
+            3026
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "Explain how the fundamental implementation of data structures, involving pointers and memory addresses, supports their role in creating efficient algorithms.",
+        "answer": "Data structures are defined as a format for organizing data for efficient access, which is key to designing efficient algorithms. Their implementation is based on a computer's ability to use pointers (memory addresses) to fetch and store data. This leads to structures like arrays, which use arithmetic operations to compute data addresses, facilitating rapid access due to contiguous memory allocation. Another approach is linked structures, which store addresses of data items within the structure itself. By providing these mechanisms for organizing the storage and retrieval of information in memory, data structures enable the efficient management of large amounts of data, which is crucial for the performance and scalability of algorithms.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            0,
+            339
+          ],
+          [
+            341,
+            1331
+          ],
+          [
+            1333,
+            2301
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "How do the descriptions of arrays and linked lists exemplify the concept of an abstract data type, which is defined by its operations and their costs?",
+        "answer": "The concept of an abstract data type is that a data structure is defined by its operations and their associated efficiency. Arrays and linked lists illustrate this through their differing performance characteristics. A linked list's operations allow for efficient insertion and removal of elements, which is its primary advantage over an array. Conversely, an array's operations provide fast random access to elements using an integer index, an operation that is slower on linked lists. These distinct costs for different operations define the two data structures and the trade-offs involved in choosing between them.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            2303,
+            3026
+          ],
+          [
+            3028,
+            3966
+          ],
+          [
+            3968,
+            4921
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "How is the fundamental implementation of a data structure, based on pointers and memory addresses, related to the method used to analyze its efficiency?",
+        "answer": "The fundamental implementation of a data structure relies on using pointers to manage memory addresses, such as computing addresses for arrays or storing addresses within linked structures. This implementation requires a set of procedures or operations to manipulate the structure. The efficiency of the data structure is not analyzed in isolation but is directly tied to the performance (space and time cost) of these specific operations, leading to the theoretical concept of an abstract data type, which is defined by its operations rather than its underlying implementation.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            1333,
+            2301
+          ],
+          [
+            2303,
+            3026
+          ]
+        ]
+      },
+      {
+        "doc_id": "datastructure_06e53c54",
+        "question": "Based on the text, give examples of how fundamental data structures like arrays, linked lists, and trees serve as the basis for other, more specialized data structures.",
+        "answer": "The provided text shows that stacks and queues can be implemented using arrays or linked lists. Hash tables use an array, where a hashing function maps keys to indices within the array for fast retrieval. Additionally, a trie, which is used for efficient string operations, is described as a special type of tree.",
+        "question_type": "unknown",
+        "gold_spans": [
+          [
+            3028,
+            3966
+          ],
+          [
+            3968,
+            4921
+          ],
+          [
+            4923,
+            5904
+          ],
+          [
+            5906,
+            6672
+          ]
+        ]
+      }
+    ]
+  }
+]
